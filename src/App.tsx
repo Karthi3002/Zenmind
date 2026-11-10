@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import SiteLayout from './components/SiteLayout'
 import AboutPage from './pages/AboutPage'
+import CaseStudyPage from './pages/CaseStudyPage'
 import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -37,6 +38,8 @@ export default function App() {
           <Route path="/services" element={<Navigate to="/#services" replace />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/work" element={<WorkPage />} />
+          <Route path="/portfolio" element={<Navigate to="/work" replace />} />
+          <Route path="/portfolio/:slug" element={<CaseStudyPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

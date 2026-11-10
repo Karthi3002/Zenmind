@@ -15,4 +15,4 @@ export const whyItems = [
 
 export const aboutValues = ['Clarity', 'Craftsmanship', 'Integrity', 'Innovation', 'Partnership']
 
-export const workCategories = ['All', 'Websites', 'Applications', 'Mobile', 'AI', 'Branding']
+export const workCategories = ['All', 'Mobile Apps', 'Web Apps', 'Websites'] as const

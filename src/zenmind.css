@@ -479,4 +479,328 @@ html.is-loading-locked, body.is-loading-locked { overflow: hidden !important; }
   display: none !important;
 }
 
+/* Portfolio & Case Study Styles */
+.preview-grid,
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 42px;
+  align-items: stretch;
+}
 
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.project-card.project-wide .project-image,
+.project-image,
+.portfolio-grid .project-image,
+.project-ratio-158 .project-image,
+.project-ratio-185 .project-image,
+.project-cta-inner {
+  width: 100%;
+  aspect-ratio: 1.6 / 1 !important;
+  height: auto !important;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-soft);
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.045);
+}
+
+.project-meta {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 15px;
+  min-height: 64px;
+}
+
+/* 6th Card: Balanced CTA Card */
+.project-cta-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.project-cta-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 1.6 / 1 !important;
+  height: auto !important;
+  padding: 26px 28px;
+  background: var(--surface-soft);
+  border: 1px dashed var(--line);
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink);
+  overflow: hidden;
+  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease;
+}
+
+.project-cta-inner:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.project-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 1;
+}
+
+.project-cta-content .eyebrow {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.project-cta-content h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.project-cta-content p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 16px;
+  max-width: 320px;
+}
+
+.project-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 9px 16px;
+  border-radius: 2px;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.project-cta-inner:hover .project-cta-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.project-cta-open {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.project-cta-inner:hover .project-cta-open {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Case Study Page */
+.case-study-page {
+  padding-top: 40px;
+}
+
+.case-study-header {
+  margin-bottom: 32px;
+}
+
+.case-study-breadcrumbs {
+  margin-bottom: 24px;
+}
+
+.case-study-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.case-study-year {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.case-study-title-block h1 {
+  font-size: clamp(32px, 4.5vw, 54px);
+  line-height: 1.12;
+  font-weight: 560;
+  max-width: 900px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.case-study-hero-image-wrap {
+  margin-bottom: 20px;
+}
+
+.case-study-hero-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-soft);
+  box-shadow: var(--shadow);
+}
+
+.case-study-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.case-study-main {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.case-study-section h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+.case-study-section p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0;
+  max-width: 680px;
+}
+
+.case-study-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.case-study-features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.case-study-features .feature-bullet {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.case-study-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 100px;
+}
+
+.case-study-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-study-card .eyebrow {
+  color: var(--accent);
+}
+
+.case-study-card h3 {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0;
+  color: var(--ink);
+}
+
+.case-study-card p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.case-study-live-btn {
+  margin-top: 8px;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .case-study-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .preview-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .project-card.project-wide .project-image,
+  .project-image,
+  .portfolio-grid .project-image,
+  .project-ratio-158 .project-image,
+  .project-ratio-185 .project-image,
+  .project-cta-inner {
+    aspect-ratio: 1.6 / 1 !important;
+    height: auto !important;
+  }
+}

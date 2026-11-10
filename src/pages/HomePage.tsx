@@ -222,17 +222,17 @@ export default function HomePage() {
       <section className="work-preview page-wrap section-pad" id="work">
         <div className="work-preview-heading">
           <SectionHeading
-            kicker="A FEW THINGS WE’VE MADE"
-            title="Small glimpse. Good feeling."
-            copy="A placeholder for the kind of thoughtful work we’d love to do together."
+            kicker="SELECTED WORK"
+            title="Recent projects. Real impact."
+            copy="A glimpse into recent digital products, web apps, and websites we’ve built."
           />
           <Link className="text-link work-all-link" to="/work">
-            See selected work <ArrowRight size={15} />
+            See all selected work <ArrowRight size={15} />
           </Link>
         </div>
         <div className="preview-grid">
           {projects.slice(0, 2).map((project) => (
-            <ProjectCard project={project} key={project.name} />
+            <ProjectCard project={project} key={project.slug} />
           ))}
         </div>
       </section>

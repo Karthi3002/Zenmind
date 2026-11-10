@@ -10,5 +10,10 @@
   <url><loc>https://YOUR_DOMAIN_HERE/services/ui-ux-design</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://YOUR_DOMAIN_HERE/services/graphic-design</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://YOUR_DOMAIN_HERE/work</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR_DOMAIN_HERE/portfolio/daily-flow-tracker</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR_DOMAIN_HERE/portfolio/svh-building-materials</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR_DOMAIN_HERE/portfolio/farmer-customer-marketplace-app</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR_DOMAIN_HERE/portfolio/sri-kalyani-jewellery</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR_DOMAIN_HERE/portfolio/pranav-global-school</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://YOUR_DOMAIN_HERE/contact</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
 </urlset>
