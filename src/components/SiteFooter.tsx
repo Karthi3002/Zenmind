@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { services } from '../data/services'
-import { WhatsAppIcon, InstagramIcon, LinkedInIcon } from './SocialIcons'
+import { InstagramIcon, LinkedInIcon } from './SocialIcons'
 
 type SiteFooterProps = {
   theme?: string
@@ -19,16 +19,6 @@ export default function SiteFooter(_props: SiteFooterProps) {
           </Link>
           <p className="footer-brand-desc">Technology that thinks clearly. Products that perform.</p>
           <div className="social-links" aria-label="Social media links">
-            <a
-              href="https://wa.me/919944270322?text=Hi%20Zenmind%20Technologies!%20I'm%20interested%20in%20your%20services%20and%20would%20like%20to%20discuss%20a%20project.%20Could%20you%20please%20get%20back%20to%20me%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-btn social-whatsapp"
-              aria-label="WhatsApp"
-              title="Chat with us on WhatsApp"
-            >
-              <WhatsAppIcon />
-            </a>
             <a
               href="https://www.instagram.com/zenmindtech?dlrf=eG16b21zNXQ5ZWxo"
               target="_blank"
@@ -72,9 +62,7 @@ export default function SiteFooter(_props: SiteFooterProps) {
             zenmindtech@gmail.com <ArrowUpRight size={15} />
           </a>
           <p>
-            5/1, TNHB Colony, Alagu Nagar,<br />
-            Sowbakya nagar, Coimbatore,<br />
-            Tamil Nadu 641014
+            Coimbatore, Tamil Nadu, India
           </p>
         </div>
       </div>

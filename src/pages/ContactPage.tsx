@@ -2,18 +2,89 @@ import { useState, type FormEvent } from 'react'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import PageIntro from '../components/PageIntro'
 import PageMeta from '../components/PageMeta'
-import { WhatsAppIcon, InstagramIcon, LinkedInIcon } from '../components/SocialIcons'
+import { InstagramIcon, LinkedInIcon } from '../components/SocialIcons'
 import { services } from '../data/services'
+
+const CONTACT_EMAIL = 'zenmindtech@gmail.com'
+const DEFAULT_SUBJECT = 'Project Enquiry – Zenmind Technologies'
+
+function buildMailtoHref(fields: {
+  name: string
+  email: string
+  phone: string
+  service: string
+  details: string
+}) {
+  const body = [
+    `Name: ${fields.name}`,
+    `Email: ${fields.email}`,
+    `Phone: ${fields.phone || 'Not provided'}`,
+    `Service interested in: ${fields.service}`,
+    '',
+    'Project details:',
+    fields.details,
+  ].join('\n')
+
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(DEFAULT_SUBJECT)}&body=${encodeURIComponent(body)}`
+}
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [fallbackMailto, setFallbackMailto] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     if (!form.reportValidity()) return
-    setSubmitted(true)
-    form.reset()
+
+    const formData = new FormData(form)
+    const fields = {
+      name: String(formData.get('name') ?? '').trim(),
+      email: String(formData.get('email') ?? '').trim(),
+      phone: String(formData.get('phone') ?? '').trim(),
+      service: String(formData.get('service') ?? '').trim(),
+      details: String(formData.get('details') ?? '').trim(),
+    }
+
+    setSubmitting(true)
+    setErrorMessage('')
+    setFallbackMailto('')
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: fields.name,
+          email: fields.email,
+          phone: fields.phone || 'Not provided',
+          service: fields.service,
+          details: fields.details,
+          _subject: DEFAULT_SUBJECT,
+          _replyto: fields.email,
+          _template: 'table',
+        }),
+      })
+
+      const result = (await response.json().catch(() => null)) as { success?: string | boolean } | null
+      if (!response.ok || result?.success === 'false' || result?.success === false) {
+        throw new Error('Failed to send email')
+      }
+
+      setSubmitted(true)
+      form.reset()
+    } catch {
+      const mailtoHref = buildMailtoHref(fields)
+      setFallbackMailto(mailtoHref)
+      setErrorMessage('Could not send directly right now. You can send the pre-filled email via your email app below.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -103,9 +174,19 @@ export default function ContactPage() {
                   placeholder="What are you hoping to make? A little context goes a long way."
                 />
               </label>
+              {errorMessage && (
+                <p className="form-error" role="alert">
+                  {errorMessage}{' '}
+                  {fallbackMailto && (
+                    <a href={fallbackMailto}>
+                      Open pre-filled email <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                </p>
+              )}
               <div className="form-submit-row">
-                <button className="button button-dark" type="submit">
-                  Send message <ArrowUpRight size={16} />
+                <button className="button button-dark" type="submit" disabled={submitting}>
+                  {submitting ? 'Sending...' : 'Send message'} <ArrowUpRight size={16} />
                 </button>
                 <span>By sending this, you agree to be contacted about your enquiry.</span>
               </div>
@@ -124,24 +205,12 @@ export default function ContactPage() {
             <div className="contact-detail contact-location">
               <span>Location</span>
               <p>
-                5/1, TNHB Colony, Alagu Nagar,<br />
-                Sowbakya nagar, Coimbatore,<br />
-                Tamil Nadu 641014
+                Coimbatore, Tamil Nadu, India
               </p>
             </div>
             <div className="contact-detail contact-socials">
               <span>Connect</span>
               <div className="social-links" aria-label="Social media channels">
-                <a
-                  href="https://wa.me/919944270322?text=Hi%20Zenmind%20Technologies!%20I'm%20interested%20in%20your%20services%20and%20would%20like%20to%20discuss%20a%20project.%20Could%20you%20please%20get%20back%20to%20me%3F"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon-btn social-whatsapp"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
-                >
-                  <WhatsAppIcon />
-                </a>
                 <a
                   href="https://www.instagram.com/zenmindtech?dlrf=eG16b21zNXQ5ZWxo"
                   target="_blank"
@@ -174,12 +243,12 @@ export default function ContactPage() {
           </div>
           <div className="map-frame" aria-label="Google Maps satellite view of Zenmind Technologies location">
             <iframe
-              title="Satellite map of Zenmind Technologies in Coimbatore"
-              src="https://maps.google.com/maps?hl=en&q=5%2F1%2C%20TNHB%20Colony%2C%20Alagu%20Nagar%2C%20Sowbakya%20Nagar%2C%20Coimbatore%2C%20Tamil%20Nadu%20641014&t=k&z=17&output=embed"
+              title="Satellite map of Zenmind Technologies in Coimbatore, Tamil Nadu, India"
+              src="https://maps.google.com/maps?hl=en&q=Coimbatore%2C%20Tamil%20Nadu%2C%20India&t=k&z=12&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <a className="map-link" href="https://maps.app.goo.gl/ibLfLtJkuwRShJTp8" target="_blank" rel="noreferrer">
+            <a className="map-link" href="https://www.google.com/maps/search/?api=1&query=Coimbatore%2C+Tamil+Nadu%2C+India" target="_blank" rel="noreferrer">
               Open in Google Maps <ArrowUpRight size={14} />
             </a>
           </div>

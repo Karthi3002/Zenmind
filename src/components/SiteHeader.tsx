@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { WhatsAppIcon, InstagramIcon, LinkedInIcon } from './SocialIcons'
+import { InstagramIcon, LinkedInIcon } from './SocialIcons'
 
 type SiteHeaderProps = {
   theme: string
@@ -91,11 +91,23 @@ export default function SiteHeader({ theme, onThemeToggle }: SiteHeaderProps) {
   const closeMenu = () => setMenuOpen(false)
   const handleSectionNavigation = (event: ReactMouseEvent<HTMLAnchorElement>, section: string) => {
     event.preventDefault()
+    const wasMenuOpen = menuOpen
     closeMenu()
     const hash = section === 'top' ? '' : `#${section}`
-    if (location.pathname === '/' && (section === 'top' || window.location.hash === hash)) {
-      if (section === 'top') window.scrollTo({ top: 0, behavior: 'smooth' })
-      else document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (location.pathname === '/') {
+      if (window.location.hash !== hash) {
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}${hash}`)
+      }
+      const scrollToTarget = () => {
+        if (section === 'top') window.scrollTo({ top: 0, behavior: 'smooth' })
+        else document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+      if (wasMenuOpen) {
+        document.body.style.overflow = ''
+        window.requestAnimationFrame(scrollToTarget)
+      } else {
+        scrollToTarget()
+      }
       return
     }
     navigate(`/${hash}`)
@@ -110,7 +122,6 @@ export default function SiteHeader({ theme, onThemeToggle }: SiteHeaderProps) {
     <button className="theme-toggle icon-button" type="button" onClick={onThemeToggle} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}<span>Switch to {theme === 'light' ? 'dark' : 'light'} theme</span></button>
     <Link className="button button-dark nav-cta" to="/#contact" onClick={(event) => handleSectionNavigation(event, 'contact')}>Get a free quote <ArrowUpRight size={15} /></Link>
     <div className="mobile-social-links social-links" aria-label="Social media links">
-      <a href="https://wa.me/919944270322?text=Hi%20Zenmind%20Technologies!%20I'm%20interested%20in%20your%20services%20and%20would%20like%20to%20discuss%20a%20project.%20Could%20you%20please%20get%20back%20to%20me%3F" target="_blank" rel="noopener noreferrer" className="social-icon-btn social-whatsapp" aria-label="WhatsApp" title="WhatsApp"><WhatsAppIcon /></a>
       <a href="https://www.instagram.com/zenmindtech?dlrf=eG16b21zNXQ5ZWxo" target="_blank" rel="noopener noreferrer" className="social-icon-btn social-instagram" aria-label="Instagram" title="Instagram"><InstagramIcon /></a>
       <a href="https://www.linkedin.com/in/zenmind-technologies-8999b7447/" target="_blank" rel="noopener noreferrer" className="social-icon-btn social-linkedin" aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon /></a>
     </div>
