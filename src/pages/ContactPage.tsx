@@ -7,6 +7,7 @@ import { services } from '../data/services'
 
 const CONTACT_EMAIL = 'zenmindtech@gmail.com'
 const DEFAULT_SUBJECT = 'Project Enquiry – Zenmind Technologies'
+const CONTACT_SCRIPT_URL = (import.meta.env.VITE_CONTACT_SCRIPT_URL as string | undefined)?.trim() || ''
 
 function buildMailtoHref(fields: {
   name: string
@@ -53,27 +54,42 @@ export default function ContactPage() {
     setFallbackMailto('')
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: fields.name,
-          email: fields.email,
-          phone: fields.phone || 'Not provided',
-          service: fields.service,
-          details: fields.details,
-          _subject: DEFAULT_SUBJECT,
-          _replyto: fields.email,
-          _template: 'table',
-        }),
-      })
+      if (CONTACT_SCRIPT_URL) {
+        const response = await fetch(CONTACT_SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(fields),
+        })
 
-      const result = (await response.json().catch(() => null)) as { success?: string | boolean } | null
-      if (!response.ok || result?.success === 'false' || result?.success === false) {
-        throw new Error('Failed to send email')
+        const result = (await response.json().catch(() => null)) as { ok?: boolean } | null
+        if (!response.ok || !result?.ok) {
+          throw new Error('Failed to send email via Apps Script')
+        }
+      } else {
+        const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: fields.name,
+            email: fields.email,
+            phone: fields.phone || 'Not provided',
+            service: fields.service,
+            details: fields.details,
+            _subject: DEFAULT_SUBJECT,
+            _replyto: fields.email,
+            _template: 'table',
+          }),
+        })
+
+        const result = (await response.json().catch(() => null)) as { success?: string | boolean } | null
+        if (!response.ok || result?.success === 'false' || result?.success === false) {
+          throw new Error('Failed to send email')
+        }
       }
 
       setSubmitted(true)
